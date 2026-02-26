@@ -21,7 +21,10 @@
         <li>Hoe goed het algoritme normale gevallen herkent (specificteit)</li>
         <li>Hoe vaak het probleem echt voorkomt (prevalentie)</li>
       </ul>
-      <button id="start-button" class="welcome-button">Start de Tool</button>
+      <div class="welcome-buttons">
+        <button id="start-button" class="welcome-button">Start de Tool</button>
+        <button id="defense-button" class="welcome-button defense-welcome-button">Defensie: Drone Targeting</button>
+      </div>
       <div class="info-box" style="background-color: #f8f9fa; padding: 15px; border-radius: 8px; margin: 20px 0; border: 1px solid #dee2e6;">
         <p>Lees <a href="https://www.arianova.nl/articles/waarom-indrukwekkende-getallen-grote-consequenties-hebben" style="color: #007BFF; text-decoration: none;">hier</a> meer over de achterliggende statistiek</p>
         <hr style="border: none; border-top: 1px solid #dee2e6; margin: 10px 0;">
@@ -112,11 +115,279 @@
     </div>
 
     <hr class="divider">
-    
+
     <div class="result" id="result" style="display: none;">
-    
+
     </div>
     </div>
+
+    <!-- DEFENSIE DRONE TARGETING MENU -->
+    <div id="defense-content" class="defense-content" style="display: none;">
+
+      <div class="defense-header">
+        <button id="defense-back-to-start" class="back-button">← Terug naar start</button>
+        <div class="step-indicator">
+          <span id="defense-step-label">Stap 1 van 6</span>
+          <div class="progress-bar">
+            <div id="defense-progress" class="progress-fill" style="width: 16.66%"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Stap 1: De claim van de fabrikant -->
+      <div id="defense-step-1" class="defense-step">
+        <h2>De fabrikant belooft: "99% nauwkeurig"</h2>
+        <div class="scenario-box">
+          <p>Een dronefabrikant presenteert zijn nieuwste targeting systeem:</p>
+          <blockquote class="manufacturer-claim">
+            "Ons AI-gestuurde systeem identificeert vijandige doelwitten met <strong>99% nauwkeurigheid</strong>."
+          </blockquote>
+          <p>Klinkt indrukwekkend, toch? Een foutmarge van slechts 1%.</p>
+          <p>Maar voordat je dit systeem inzet, moeten we begrijpen wat dit getal <em>werkelijk</em> betekent in de praktijk. Want "99% nauwkeurig" kan heel misleidend zijn.</p>
+        </div>
+        <div class="defense-nav-buttons">
+          <button class="defense-next-button" data-next="2">Wat betekent 99%? →</button>
+        </div>
+      </div>
+
+      <!-- Stap 2: Wat betekent 99%? -->
+      <div id="defense-step-2" class="defense-step" style="display: none;">
+        <h2>Wat betekent "99% nauwkeurigheid"?</h2>
+        <div class="scenario-box">
+          <p>Wanneer een fabrikant zegt "99% nauwkeurig" bedoelen ze meestal de <strong>specificiteit</strong>:</p>
+          <div class="definition-box">
+            <strong>Specificiteit = 99%</strong>
+            <p>Van alle <em>onschuldige</em> personen wordt 99% correct als "geen doelwit" herkend. Slechts 1% van de onschuldigen wordt foutief als doelwit aangemerkt.</p>
+          </div>
+          <p>Dat klinkt goed. Maar er ontbreekt een cruciaal gegeven:</p>
+          <div class="definition-box highlight-box">
+            <strong>Prevalentie — Hoe vaak komt een vijand daadwerkelijk voor?</strong>
+            <p>Als de drone 1.000 mensen scant, hoeveel daarvan zijn <em>daadwerkelijk</em> vijanden? Dat percentage verandert <strong>alles</strong>.</p>
+          </div>
+        </div>
+        <div class="defense-nav-buttons">
+          <button class="defense-prev-button" data-prev="1">← Terug</button>
+          <button class="defense-next-button" data-next="3">Scenario 1: Oorlog →</button>
+        </div>
+      </div>
+
+      <!-- Stap 3: Oorlogsgebied -->
+      <div id="defense-step-3" class="defense-step" style="display: none;">
+        <h2>Scenario 1: Actief oorlogsgebied</h2>
+        <div class="scenario-box war-scenario">
+          <p>In een actief oorlogsgebied is ongeveer <strong>10%</strong> van de waargenomen personen een vijandige strijder.</p>
+
+          <div class="calculation-breakdown">
+            <h4>De berekening:</h4>
+            <div class="calc-row">
+              <span class="calc-label">Personen gescand door drone:</span>
+              <span class="calc-value">1.000</span>
+            </div>
+            <div class="calc-row">
+              <span class="calc-label">Daadwerkelijk vijandig (10%):</span>
+              <span class="calc-value">100 personen</span>
+            </div>
+            <div class="calc-row">
+              <span class="calc-label">Onschuldig:</span>
+              <span class="calc-value">900 personen</span>
+            </div>
+            <hr>
+            <div class="calc-row">
+              <span class="calc-label">Vijanden correct gedetecteerd (sensitiviteit 90%):</span>
+              <span class="calc-value correct">90</span>
+            </div>
+            <div class="calc-row">
+              <span class="calc-label">Onschuldigen foutief gemarkeerd (1% van 900):</span>
+              <span class="calc-value wrong">9</span>
+            </div>
+            <hr>
+            <div class="calc-row result-row">
+              <span class="calc-label">Totaal "doelwitten" volgens drone:</span>
+              <span class="calc-value">99</span>
+            </div>
+            <div class="calc-row result-row">
+              <span class="calc-label">Daarvan daadwerkelijk vijand:</span>
+              <span class="calc-value correct">90</span>
+            </div>
+          </div>
+
+          <div class="ppv-result-box good-result">
+            <strong>PPV = 90,9%</strong>
+            <p>In dit scenario is <strong>91 van de 99</strong> gemarkeerde doelwitten een daadwerkelijke vijand. De drone werkt hier redelijk goed.</p>
+          </div>
+        </div>
+        <div class="defense-nav-buttons">
+          <button class="defense-prev-button" data-prev="2">← Terug</button>
+          <button class="defense-next-button" data-next="4">Scenario 2: Surveillance →</button>
+        </div>
+      </div>
+
+      <!-- Stap 4: Normale surveillance -->
+      <div id="defense-step-4" class="defense-step" style="display: none;">
+        <h2>Scenario 2: Surveillance in vredestijd</h2>
+        <div class="scenario-box peace-scenario">
+          <p>Bij surveillance van een stad in normale omstandigheden is het percentage daadwerkelijke dreigingen extreem laag: ongeveer <strong>0,01%</strong>.</p>
+
+          <div class="calculation-breakdown">
+            <h4>De berekening:</h4>
+            <div class="calc-row">
+              <span class="calc-label">Personen gescand door drone:</span>
+              <span class="calc-value">1.000.000</span>
+            </div>
+            <div class="calc-row">
+              <span class="calc-label">Daadwerkelijk verdacht (0,01%):</span>
+              <span class="calc-value">100 personen</span>
+            </div>
+            <div class="calc-row">
+              <span class="calc-label">Onschuldig:</span>
+              <span class="calc-value">999.900 personen</span>
+            </div>
+            <hr>
+            <div class="calc-row">
+              <span class="calc-label">Verdachten correct gedetecteerd (sensitiviteit 90%):</span>
+              <span class="calc-value correct">90</span>
+            </div>
+            <div class="calc-row">
+              <span class="calc-label">Onschuldigen foutief gemarkeerd (1% van 999.900):</span>
+              <span class="calc-value wrong">9.999</span>
+            </div>
+            <hr>
+            <div class="calc-row result-row">
+              <span class="calc-label">Totaal "doelwitten" volgens drone:</span>
+              <span class="calc-value">10.089</span>
+            </div>
+            <div class="calc-row result-row">
+              <span class="calc-label">Daarvan daadwerkelijk verdacht:</span>
+              <span class="calc-value correct">90</span>
+            </div>
+          </div>
+
+          <div class="ppv-result-box bad-result">
+            <strong>PPV = 0,89%</strong>
+            <p>In dit scenario is slechts <strong>minder dan 1 op de 100</strong> gemarkeerde doelwitten een echte dreiging!</p>
+            <p><strong>Meer dan 99% van de "doelwitten" is onschuldig.</strong></p>
+          </div>
+        </div>
+        <div class="defense-nav-buttons">
+          <button class="defense-prev-button" data-prev="3">← Terug</button>
+          <button class="defense-next-button" data-next="5">Bekijk de vergelijking →</button>
+        </div>
+      </div>
+
+      <!-- Stap 5: De vergelijking -->
+      <div id="defense-step-5" class="defense-step" style="display: none;">
+        <h2>Dezelfde drone. Dezelfde "99%".</h2>
+        <div class="scenario-box">
+          <p>Beide scenario's gebruiken <em>exact dezelfde drone</em> met <em>exact dezelfde "99% nauwkeurigheid"</em>. Kijk naar het verschil:</p>
+
+          <div class="comparison-table-wrapper">
+            <table class="comparison-table">
+              <thead>
+                <tr>
+                  <th></th>
+                  <th class="war-header">Oorlogsgebied</th>
+                  <th class="peace-header">Surveillance</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Prevalentie</strong></td>
+                  <td>10%</td>
+                  <td>0,01%</td>
+                </tr>
+                <tr>
+                  <td><strong>Gescand</strong></td>
+                  <td>1.000</td>
+                  <td>1.000.000</td>
+                </tr>
+                <tr>
+                  <td><strong>Terecht alarm</strong></td>
+                  <td class="correct">90</td>
+                  <td class="correct">90</td>
+                </tr>
+                <tr>
+                  <td><strong>Vals alarm</strong></td>
+                  <td class="wrong">9</td>
+                  <td class="wrong">9.999</td>
+                </tr>
+                <tr class="highlight-row">
+                  <td><strong>PPV</strong></td>
+                  <td class="good-text">90,9%</td>
+                  <td class="bad-text">0,89%</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="insight-box">
+            <strong>Het inzicht:</strong>
+            <p>Dezelfde "99% nauwkeurige" drone levert in oorlogstijd <strong>91% correcte</strong> targets op, maar bij normale surveillance is <strong>meer dan 99% van alle targets onschuldig</strong>.</p>
+            <p>De context — de <em>prevalentie</em> — bepaalt alles.</p>
+          </div>
+        </div>
+        <div class="defense-nav-buttons">
+          <button class="defense-prev-button" data-prev="4">← Terug</button>
+          <button class="defense-next-button" data-next="6">Welke vragen moet je stellen? →</button>
+        </div>
+      </div>
+
+      <!-- Stap 6: Doorvragen -->
+      <div id="defense-step-6" class="defense-step" style="display: none;">
+        <h2>Doorvragen: wat moet je weten?</h2>
+        <div class="scenario-box">
+          <p>Voordat je een "99% nauwkeurig" systeem vertrouwt, stel altijd deze vragen:</p>
+
+          <div class="question-list">
+            <div class="question-item">
+              <span class="question-number">1</span>
+              <div>
+                <strong>Wat is precies die 99%?</strong>
+                <p>Is dat de specificiteit, de sensitiviteit, of een ander getal? Elke maat vertelt een ander verhaal.</p>
+              </div>
+            </div>
+            <div class="question-item">
+              <span class="question-number">2</span>
+              <div>
+                <strong>In welke context is dit getest?</strong>
+                <p>Lab-omstandigheden met 50/50 verdeling? Of realistische omstandigheden met echte prevalentie?</p>
+              </div>
+            </div>
+            <div class="question-item">
+              <span class="question-number">3</span>
+              <div>
+                <strong>Wat is de prevalentie in jouw situatie?</strong>
+                <p>Dit is de cruciale vraag. Hoe zeldzamer het doelwit, hoe meer valse alarmen.</p>
+              </div>
+            </div>
+            <div class="question-item">
+              <span class="question-number">4</span>
+              <div>
+                <strong>Wat is de PPV in jouw specifieke context?</strong>
+                <p>Laat de fabrikant de PPV berekenen voor jouw situatie, niet voor een laboratoriumsituatie.</p>
+              </div>
+            </div>
+            <div class="question-item">
+              <span class="question-number">5</span>
+              <div>
+                <strong>Wat zijn de consequenties van een vals alarm?</strong>
+                <p>Bij drones kan een vals alarm betekenen: een aanval op onschuldige burgers. De ernst van fouten bepaalt hoeveel onzekerheid acceptabel is.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="insight-box conclusion-box">
+            <strong>De les:</strong>
+            <p>Een indrukwekkend klinkend getal als "99% nauwkeurig" kan in de praktijk betekenen dat <strong>bijna alle alarmen fout zijn</strong>. Context is alles — vraag altijd door.</p>
+          </div>
+        </div>
+        <div class="defense-nav-buttons">
+          <button id="defense-to-calculator" class="defense-next-button">Probeer zelf met eigen getallen →</button>
+          <button id="defense-to-start" class="defense-prev-button">← Terug naar start</button>
+        </div>
+      </div>
+
+    </div>
+
   </div>
   <script src="script.js"></script>
 </body>

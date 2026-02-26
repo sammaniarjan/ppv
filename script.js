@@ -71,6 +71,80 @@ exampleButton.addEventListener('click', () => {
 
 
 
+// === DEFENSIE DRONE TARGETING MENU ===
+const defenseButton = document.getElementById('defense-button');
+const defenseContent = document.getElementById('defense-content');
+const defenseBackToStart = document.getElementById('defense-back-to-start');
+const defenseStepLabel = document.getElementById('defense-step-label');
+const defenseProgress = document.getElementById('defense-progress');
+const defenseToCalculator = document.getElementById('defense-to-calculator');
+const defenseToStart = document.getElementById('defense-to-start');
+
+const TOTAL_DEFENSE_STEPS = 6;
+let currentDefenseStep = 1;
+
+// Open defensie menu
+defenseButton.addEventListener('click', () => {
+  welcomeScreen.style.display = 'none';
+  defenseContent.style.display = 'block';
+  showDefenseStep(1);
+});
+
+// Terug naar welkomstscherm
+defenseBackToStart.addEventListener('click', () => {
+  defenseContent.style.display = 'none';
+  welcomeScreen.style.display = 'block';
+});
+
+// Naar de calculator (vanuit stap 6)
+defenseToCalculator.addEventListener('click', () => {
+  defenseContent.style.display = 'none';
+  mainContent.style.display = 'block';
+  // Pre-fill met drone voorbeeld
+  populationInput.value = 1000000;
+  specificitySlider.value = 99;
+  specificityValue.textContent = 99;
+  prevalenceSlider.value = 0.01;
+  prevalenceValue.textContent = 0.01;
+});
+
+// Terug naar start (vanuit stap 6)
+defenseToStart.addEventListener('click', () => {
+  defenseContent.style.display = 'none';
+  welcomeScreen.style.display = 'block';
+});
+
+// Stap navigatie
+function showDefenseStep(stepNumber) {
+  currentDefenseStep = stepNumber;
+
+  // Verberg alle stappen
+  for (let i = 1; i <= TOTAL_DEFENSE_STEPS; i++) {
+    document.getElementById('defense-step-' + i).style.display = 'none';
+  }
+
+  // Toon huidige stap
+  document.getElementById('defense-step-' + stepNumber).style.display = 'block';
+
+  // Update voortgangsbalk
+  defenseStepLabel.textContent = 'Stap ' + stepNumber + ' van ' + TOTAL_DEFENSE_STEPS;
+  defenseProgress.style.width = ((stepNumber / TOTAL_DEFENSE_STEPS) * 100) + '%';
+
+  // Scroll naar boven
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+// Event delegation voor volgende/vorige knoppen
+defenseContent.addEventListener('click', (e) => {
+  if (e.target.classList.contains('defense-next-button') && e.target.dataset.next) {
+    showDefenseStep(parseInt(e.target.dataset.next));
+  }
+  if (e.target.classList.contains('defense-prev-button') && e.target.dataset.prev) {
+    showDefenseStep(parseInt(e.target.dataset.prev));
+  }
+});
+
+
 // Calculate PPV and totals
 function calculatePPV(population, prevalence, sensitivity, specificity) {
   const trueCases = population * prevalence; // True cases in population

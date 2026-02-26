@@ -115,6 +115,378 @@ body {
     font-weight: bold;
   }
   
+  /* === DEFENSIE DRONE TARGETING MENU === */
+
+  .welcome-buttons {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    margin-top: 30px;
+  }
+
+  .defense-welcome-button {
+    background-color: #495057;
+  }
+
+  .defense-welcome-button:hover {
+    background-color: #343a40;
+  }
+
+  .defense-content {
+    width: 100%;
+    text-align: left;
+  }
+
+  .defense-header {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 24px;
+  }
+
+  .back-button {
+    background: none;
+    color: #007BFF;
+    border: 1px solid #007BFF;
+    padding: 6px 14px;
+    font-size: 14px;
+    border-radius: 5px;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+
+  .back-button:hover {
+    background: #007BFF;
+    color: white;
+  }
+
+  .step-indicator {
+    flex: 1;
+    text-align: right;
+  }
+
+  .step-indicator span {
+    font-size: 14px;
+    color: #6c757d;
+  }
+
+  .progress-bar {
+    height: 6px;
+    background: #e9ecef;
+    border-radius: 3px;
+    margin-top: 6px;
+    overflow: hidden;
+  }
+
+  .progress-fill {
+    height: 100%;
+    background: #007BFF;
+    border-radius: 3px;
+    transition: width 0.4s ease;
+  }
+
+  .defense-step h2 {
+    color: #333;
+    margin-bottom: 16px;
+  }
+
+  .scenario-box {
+    background-color: #f8f9fa;
+    padding: 20px;
+    border-radius: 8px;
+    border: 1px solid #dee2e6;
+    margin-bottom: 20px;
+    line-height: 1.6;
+  }
+
+  .manufacturer-claim {
+    background: #fff3cd;
+    border-left: 4px solid #ffc107;
+    padding: 16px 20px;
+    margin: 16px 0;
+    font-size: 1.1em;
+    font-style: italic;
+    border-radius: 0 8px 8px 0;
+  }
+
+  .definition-box {
+    background: white;
+    border: 1px solid #dee2e6;
+    border-radius: 8px;
+    padding: 16px;
+    margin: 12px 0;
+  }
+
+  .definition-box p {
+    margin: 8px 0 0 0;
+  }
+
+  .highlight-box {
+    border-color: #007BFF;
+    border-width: 2px;
+    background: #e7f1ff;
+  }
+
+  .calculation-breakdown {
+    background: white;
+    border: 1px solid #dee2e6;
+    border-radius: 8px;
+    padding: 16px;
+    margin: 16px 0;
+  }
+
+  .calculation-breakdown h4 {
+    margin: 0 0 12px 0;
+    color: #495057;
+  }
+
+  .calculation-breakdown hr {
+    border: none;
+    border-top: 1px solid #dee2e6;
+    margin: 10px 0;
+  }
+
+  .calc-row {
+    display: flex;
+    justify-content: space-between;
+    padding: 4px 0;
+    align-items: center;
+  }
+
+  .calc-label {
+    color: #495057;
+  }
+
+  .calc-value {
+    font-weight: bold;
+    white-space: nowrap;
+    margin-left: 12px;
+  }
+
+  .calc-value.correct {
+    color: #28a745;
+  }
+
+  .calc-value.wrong {
+    color: #dc3545;
+  }
+
+  .result-row {
+    font-size: 1.05em;
+  }
+
+  .ppv-result-box {
+    border-radius: 8px;
+    padding: 16px;
+    margin-top: 16px;
+    text-align: center;
+  }
+
+  .ppv-result-box strong {
+    font-size: 1.4em;
+    display: block;
+    margin-bottom: 8px;
+  }
+
+  .ppv-result-box p {
+    margin: 4px 0;
+  }
+
+  .good-result {
+    background: #d4edda;
+    border: 2px solid #28a745;
+    color: #155724;
+  }
+
+  .bad-result {
+    background: #f8d7da;
+    border: 2px solid #dc3545;
+    color: #721c24;
+  }
+
+  .war-scenario {
+    border-color: #ffc107;
+  }
+
+  .peace-scenario {
+    border-color: #17a2b8;
+  }
+
+  /* Vergelijkingstabel */
+  .comparison-table-wrapper {
+    overflow-x: auto;
+    margin: 16px 0;
+  }
+
+  .comparison-table {
+    width: 100%;
+    border-collapse: collapse;
+    background: white;
+    border-radius: 8px;
+    overflow: hidden;
+  }
+
+  .comparison-table th,
+  .comparison-table td {
+    padding: 10px 14px;
+    text-align: center;
+    border: 1px solid #dee2e6;
+  }
+
+  .comparison-table th {
+    background: #495057;
+    color: white;
+    font-weight: bold;
+  }
+
+  .comparison-table th:first-child {
+    background: #6c757d;
+  }
+
+  .war-header {
+    background: #856404 !important;
+  }
+
+  .peace-header {
+    background: #0c5460 !important;
+  }
+
+  .comparison-table td:first-child {
+    text-align: left;
+    background: #f8f9fa;
+  }
+
+  .comparison-table .correct {
+    color: #28a745;
+    font-weight: bold;
+  }
+
+  .comparison-table .wrong {
+    color: #dc3545;
+    font-weight: bold;
+  }
+
+  .highlight-row {
+    background: #fff3cd;
+  }
+
+  .highlight-row td {
+    font-size: 1.15em;
+    font-weight: bold;
+    padding: 14px;
+  }
+
+  .good-text {
+    color: #28a745 !important;
+  }
+
+  .bad-text {
+    color: #dc3545 !important;
+  }
+
+  /* Inzichtbox */
+  .insight-box {
+    background: #e7f1ff;
+    border: 2px solid #007BFF;
+    border-radius: 8px;
+    padding: 16px;
+    margin-top: 16px;
+  }
+
+  .insight-box strong {
+    font-size: 1.1em;
+    display: block;
+    margin-bottom: 8px;
+  }
+
+  .insight-box p {
+    margin: 6px 0;
+  }
+
+  .conclusion-box {
+    background: #f0e6ff;
+    border-color: #6f42c1;
+  }
+
+  /* Vragenlijst */
+  .question-list {
+    margin: 16px 0;
+  }
+
+  .question-item {
+    display: flex;
+    gap: 14px;
+    align-items: flex-start;
+    padding: 12px;
+    margin: 8px 0;
+    background: white;
+    border-radius: 8px;
+    border: 1px solid #dee2e6;
+  }
+
+  .question-number {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 32px;
+    height: 32px;
+    background: #007BFF;
+    color: white;
+    border-radius: 50%;
+    font-weight: bold;
+    font-size: 14px;
+  }
+
+  .question-item strong {
+    display: block;
+    margin-bottom: 4px;
+  }
+
+  .question-item p {
+    margin: 0;
+    color: #6c757d;
+    font-size: 0.95em;
+  }
+
+  /* Navigatieknoppen */
+  .defense-nav-buttons {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    margin-top: 20px;
+  }
+
+  .defense-next-button {
+    background: #007BFF;
+    color: white;
+    border: none;
+    padding: 12px 24px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 1em;
+    font-weight: bold;
+    margin-left: auto;
+  }
+
+  .defense-next-button:hover {
+    background: #0056b3;
+  }
+
+  .defense-prev-button {
+    background: white;
+    color: #007BFF;
+    border: 1px solid #007BFF;
+    padding: 12px 24px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 1em;
+  }
+
+  .defense-prev-button:hover {
+    background: #e7f1ff;
+  }
+
   /* Stijlen voor de knop */
   button {
     padding: 10px 20px;
